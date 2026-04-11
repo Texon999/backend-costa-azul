@@ -48,10 +48,12 @@ CREATE TABLE IF NOT EXISTS reserva (
 
 
 
-
 -- Datos para probar la bd 
 
-
+-- USUARIOS DE PRUEBA
+-- Usuario: demo, Contraseña: demo123
+INSERT INTO usuario (nombre_usuario, contrasena_usuario) VALUES
+('demo', '$2a$10$F9/clWj7HVcJV1K.qQ0ghuBepKKLpR.hLhzXrSN0FDv0eFH5h/FXq');
 
 -- SEDES
 INSERT INTO sede (nombre, ciudad, direccion, imagen_url, precio_base, descripcion) VALUES

@@ -1,12 +1,19 @@
-import * as reservationService from '../services/reservationService.js' 
+import * as reservationService from '../services/reservationService.js'
 
+export const getAllReservations = async (req, res) => {
+  try {
+    const data = await reservationService.getAllReservations()
+    res.status(200).json({ ok: true, data })
+  } catch (error) {
+    res.status(error.status ?? 500).json({ ok: false, message: error.message })
+  }
+}
 
 export const createReservation = async (req, res) => {
   try {
-    
     const data = await reservationService.createReservation({
-      ...req.body,             
-      id_usuario: req.user.id   
+      ...req.body,
+      id_usuario: req.user.id,
     })
     res.status(201).json({ ok: true, data })
   } catch (error) {
@@ -14,24 +21,19 @@ export const createReservation = async (req, res) => {
   }
 }
 
-
 export const getReservations = async (req, res) => {
-try {
-    
+  try {
     const data = await reservationService.getReservationsByUsuario(req.user.id)
     res.status(200).json({ ok: true, data })
-} catch (error) {
+  } catch (error) {
     res.status(error.status ?? 500).json({ ok: false, message: error.message })
-}
+  }
 }
 
 export const getReservationsByDate = async (req, res) => {
   try {
-     
     const { fecha_inicio, fecha_fin } = req.query
-    const data = await reservationService.getReservationsByDate(
-      fecha_inicio, fecha_fin, req.user.id
-    )
+    const data = await reservationService.getReservationsByDate(fecha_inicio, fecha_fin, req.user.id)
     res.status(200).json({ ok: true, data })
   } catch (error) {
     res.status(error.status ?? 500).json({ ok: false, message: error.message })
@@ -40,15 +42,13 @@ export const getReservationsByDate = async (req, res) => {
 
 export const getReservationsByStatus = async (req, res) => {
   try {
-    const { status } = req.query  
+    const { status } = req.query
     const data = await reservationService.getReservationsByStatus(status, req.user.id)
     res.status(200).json({ ok: true, data })
   } catch (error) {
     res.status(error.status ?? 500).json({ ok: false, message: error.message })
   }
-
 }
-
 
 export const updateReservation = async (req, res) => {
   try {
@@ -63,7 +63,7 @@ export const updateReservation = async (req, res) => {
 export const updateReservationStatus = async (req, res) => {
   try {
     const { id } = req.params
-    const { estado} = req.body
+    const { estado } = req.body
     const data = await reservationService.updateReservationStatus(id, estado)
     res.status(200).json({ ok: true, data })
   } catch (error) {
@@ -81,10 +81,10 @@ export const updatePriceReservation = async (req, res) => {
     res.status(error.status ?? 500).json({ ok: false, message: error.message })
   }
 }
+
 export const deleteReservationCancelled = async (req, res) => {
   try {
     const data = await reservationService.deleteReservationCancelled(req.user.id)
-                                                               
     res.status(200).json({ ok: true, ...data })
   } catch (error) {
     res.status(error.status ?? 500).json({ ok: false, message: error.message })

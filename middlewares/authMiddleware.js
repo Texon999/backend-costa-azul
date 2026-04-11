@@ -4,22 +4,19 @@ import jwt from 'jsonwebtoken'
 
 export const protect = (req, res, next) => {
   try {
-    
-    const authHeader = req.headers.authorization
+    const token = req.cookies?.token
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-
-      return res.status(401).json({ ok: false, message: 'Token requerido' })
-
+    if (!token) {
+      return res.status(401).json({ ok: false, message: 'No autorizado' })
     }
-    const token = authHeader.split(' ')[1]
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
     req.user = decoded
-    next() 
+    next()
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
-      return res.status(401).json({ ok: false, message: 'Token expirado' })
+      return res.status(401).json({ ok: false, message: 'Sesión expirada' })
     }
-    return res.status(401).json({ ok: false, message: 'Token inválido' })
+    return res.status(401).json({ ok: false, message: 'No autorizado' })
   }
 } 

@@ -1,42 +1,28 @@
-import express from 'express' 
+import express from 'express'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
+import morgan from 'morgan'
 import authRoutes from './routes/authRoutes.js'
 import reservationRoutes from './routes/reservationRoutes.js'
 import locationRoutes from './routes/locationRoutes.js'
-import morgan from 'morgan'
-const app = express() 
-app.use(morgan("dev"));
 
-app.use(cors({ origin: 'http://localhost:5173' }))
-app.use(express.json()); 
+const app = express()
 
+const corsOptions = {
+  origin: true,
+  credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+}
 
+app.use(morgan('dev'))
+app.use(cors(corsOptions))
+app.options('/{*path}', cors(corsOptions))
+app.use(express.json())
+app.use(cookieParser())
 
-
-
-
-app.use('/api/auth',     authRoutes)
+app.use('/api/auth', authRoutes)
 app.use('/api/reservas', reservationRoutes)
+app.use('/api/sedes', locationRoutes)
 
-app.use('/api/sedes',    locationRoutes)
-
-
-
-
-
-
-
-
-
-
-
-
-//app.use('/api/reservas', )
-//app.use('/api/sedes',    )
-
-//Despues tienen que estar protegias en las rutas, no olvidar
 export default app
-
-
-
-

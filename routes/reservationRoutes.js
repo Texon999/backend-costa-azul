@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createReservation,  getReservations, getReservationsByDate,getReservationsByStatus, updateReservation, updateReservationStatus,updatePriceReservation, deleteReservationCancelled  } from '../controller/reservationController.js'
+import { createReservation,  getReservations, getReservationsByDate,getReservationsByStatus, updateReservation, updateReservationStatus,updatePriceReservation, deleteReservationCancelled, getAllReservations  } from '../controller/reservationController.js'
 import { protect } from '../middlewares/authMiddleware.js'
 
 
@@ -7,8 +7,11 @@ import { protect } from '../middlewares/authMiddleware.js'
 const router = Router()
 
 
-router.use(protect) // todas las rutas de este router requieren autenticación
+// Rutas públicas (sin autenticación)
+router.get('/public', getAllReservations)
 
+// Rutas protegidas (requieren autenticación)
+router.use(protect)
 
 router.get( '/me', getReservations )
 router.post('/', createReservation)
